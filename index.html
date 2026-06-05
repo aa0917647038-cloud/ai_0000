@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小姐跑台控管 Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="小姐跑台控管手機網頁 Demo">
+      <section class="hero-card">
+        <p class="eyebrow">Product Design Prototype · Mobile Web</p>
+        <h1>小姐跑台控管 Demo</h1>
+        <p class="hero-copy">
+          用兩個角色快速展示「經理可控管、小姐只查看」的核心流程。此版本只做本機可預覽，不部署公開網址。
+        </p>
+        <div class="role-switch" role="tablist" aria-label="切換 Demo 角色">
+          <button class="role-tab active" data-view="manager" role="tab" aria-selected="true">經理操作頁</button>
+          <button class="role-tab" data-view="hostess" role="tab" aria-selected="false">小姐查看頁</button>
+          <button class="role-tab" data-view="design" role="tab" aria-selected="false">設計整理</button>
+        </div>
+      </section>
+
+      <section id="manager-view" class="screen-panel active" aria-labelledby="manager-title">
+        <div class="phone-frame">
+          <header class="phone-header">
+            <div>
+              <p class="mini-label">Manager Console</p>
+              <h2 id="manager-title">經理操作頁</h2>
+            </div>
+            <span class="live-dot">即時</span>
+          </header>
+
+          <section class="summary-grid" aria-label="營運摘要">
+            <article>
+              <span>上台中</span>
+              <strong id="summary-active">0</strong>
+            </article>
+            <article>
+              <span>鎖台</span>
+              <strong id="summary-locked">0</strong>
+            </article>
+            <article>
+              <span>待命</span>
+              <strong id="summary-standby">0</strong>
+            </article>
+          </section>
+
+          <label class="field-label" for="hostess-select">選擇小姐</label>
+          <select id="hostess-select" class="select-input" aria-label="選擇小姐"></select>
+
+          <section class="status-card" aria-live="polite">
+            <div class="status-main">
+              <div>
+                <p class="mini-label">目前狀態</p>
+                <h3 id="manager-hostess-name">—</h3>
+              </div>
+              <span id="manager-status-pill" class="status-pill">—</span>
+            </div>
+            <dl class="detail-list">
+              <div><dt>包廂 / 桌號</dt><dd id="manager-room">—</dd></div>
+              <div><dt>開始時間</dt><dd id="manager-start">—</dd></div>
+              <div><dt>剩餘時間</dt><dd id="manager-remaining">—</dd></div>
+              <div><dt>備註</dt><dd id="manager-note">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="action-panel" aria-label="經理操作按鈕">
+            <button data-action="open" class="action-btn primary">開台</button>
+            <button data-action="makeup" class="action-btn">補台</button>
+            <button data-action="extend" class="action-btn">續台</button>
+            <button data-action="move" class="action-btn">移包廂</button>
+            <button data-action="checkout" class="action-btn danger">下台</button>
+            <button data-action="lock" class="action-btn warn">鎖台</button>
+            <button data-action="unlock" class="action-btn ghost">解除鎖台</button>
+          </section>
+
+          <section class="activity-log">
+            <div class="section-title-row">
+              <h3>操作紀錄</h3>
+              <button id="reset-demo" class="text-btn">重置 Demo</button>
+            </div>
+            <ul id="log-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="hostess-view" class="screen-panel" aria-labelledby="hostess-title">
+        <div class="phone-frame hostess-theme">
+          <header class="phone-header">
+            <div>
+              <p class="mini-label">Hostess Status</p>
+              <h2 id="hostess-title">小姐查看頁</h2>
+            </div>
+            <span class="readonly-badge">僅可查看</span>
+          </header>
+
+          <label class="field-label" for="hostess-self-select">切換查看身份</label>
+          <select id="hostess-self-select" class="select-input" aria-label="小姐選擇自己的身份"></select>
+
+          <section class="self-card" aria-live="polite">
+            <p class="mini-label">我的目前狀態</p>
+            <div class="self-hero">
+              <h3 id="self-name">—</h3>
+              <span id="self-status-pill" class="status-pill">—</span>
+            </div>
+            <dl class="detail-list large">
+              <div><dt>現在位置</dt><dd id="self-room">—</dd></div>
+              <div><dt>本節時間</dt><dd id="self-session">—</dd></div>
+              <div><dt>剩餘時間</dt><dd id="self-remaining">—</dd></div>
+              <div><dt>經理備註</dt><dd id="self-note">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="readonly-help">
+            <h3>小姐端規則</h3>
+            <ul>
+              <li>只顯示自己的狀態與位置。</li>
+              <li>不能開台、補台、續台、移包廂、下台或鎖台。</li>
+              <li>狀態由經理端操作後同步更新。</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="design-view" class="screen-panel" aria-labelledby="design-title">
+        <div class="design-doc">
+          <h2 id="design-title">Product Design 整理</h2>
+          <article class="doc-block">
+            <h3>1. 使用者流程圖</h3>
+            <ol class="flow-list">
+              <li>經理進入操作頁 → 查看所有小姐摘要。</li>
+              <li>經理選擇小姐 → 查看目前狀態、包廂、時間與備註。</li>
+              <li>經理依現場狀況執行：開台 / 補台 / 續台 / 移包廂 / 下台 / 鎖台 / 解除鎖台。</li>
+              <li>系統更新狀態 → 操作紀錄保留最近事件。</li>
+              <li>小姐進入查看頁 → 只看到自己的目前狀態，不提供操作按鈕。</li>
+            </ol>
+          </article>
+
+          <article class="doc-block two-col">
+            <div>
+              <h3>2. 經理端手機畫面架構</h3>
+              <ul>
+                <li>營運摘要：上台中 / 鎖台 / 待命數量。</li>
+                <li>小姐選擇器：切換要管理的對象。</li>
+                <li>狀態卡：姓名、狀態、包廂、開始時間、剩餘時間、備註。</li>
+                <li>操作按鈕區：七個核心控管動作。</li>
+                <li>操作紀錄：方便展示狀態變化。</li>
+              </ul>
+            </div>
+            <div>
+              <h3>3. 小姐端手機畫面架構</h3>
+              <ul>
+                <li>身份選擇：Demo 用於模擬不同小姐登入。</li>
+                <li>我的狀態卡：顯示狀態、位置、時間與備註。</li>
+                <li>僅可查看說明：強調無操作權限。</li>
+                <li>不顯示其他小姐資料，避免資訊外洩。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="doc-block">
+            <h3>4. 每個按鈕的用途</h3>
+            <div class="button-purpose-grid">
+              <p><strong>開台：</strong>將待命小姐安排到新包廂開始服務。</p>
+              <p><strong>補台：</strong>標記臨時補入既有包廂。</p>
+              <p><strong>續台：</strong>延長目前服務時間。</p>
+              <p><strong>移包廂：</strong>將小姐從目前包廂移到另一包廂。</p>
+              <p><strong>下台：</strong>結束服務並回到待命狀態。</p>
+              <p><strong>鎖台：</strong>暫時鎖定不可調度，例如休息、指定或處理中。</p>
+              <p><strong>解除鎖台：</strong>解除鎖定，回到可調度狀態。</p>
+            </div>
+          </article>
+
+          <article class="doc-block two-col">
+            <div>
+              <h3>5. Demo 第一版要做哪些功能</h3>
+              <ul>
+                <li>雙角色頁籤切換。</li>
+                <li>經理端七個操作按鈕可改變 Demo 狀態。</li>
+                <li>小姐端同步顯示自己的目前狀態。</li>
+                <li>操作紀錄與營運摘要。</li>
+                <li>手機版視覺設計，適合展示流程。</li>
+              </ul>
+            </div>
+            <div>
+              <h3>6. 哪些功能先不要做</h3>
+              <ul>
+                <li>登入、權限、帳號管理。</li>
+                <li>後台資料庫與真實即時同步。</li>
+                <li>金流、抽成、薪資計算。</li>
+                <li>複雜排班、請假與通知推播。</li>
+                <li>公開部署與正式營運資料匯入。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
