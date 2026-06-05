@@ -1,0 +1,10 @@
+{
+  "name": "hostess-table-control-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile interactive prototype for hostess table status control demo.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "check": "node --check script.js"
+  }
+}
